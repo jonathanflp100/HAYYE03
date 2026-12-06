@@ -1,0 +1,6 @@
+{
+  "name": "HAYYE Admin",
+  "description": "Painel administrativo da plataforma HAYYE de saúde integrativa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
