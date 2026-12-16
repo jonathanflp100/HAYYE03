@@ -1,7 +1,13 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+const DEFAULT_SUPABASE_URL = 'https://ooojecwymqbwctomndxi.supabase.co';
+const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_6AyIfEozqrY23UQZ7vkR1w_P5h0NrfY';
+
+const supabaseUrl =
+  (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || DEFAULT_SUPABASE_URL;
+const supabaseAnonKey =
+  (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() ||
+  DEFAULT_SUPABASE_ANON_KEY;
 
 export const isSupabaseConfigured = Boolean(
   supabaseUrl &&
@@ -10,12 +16,7 @@ export const isSupabaseConfigured = Boolean(
     supabaseAnonKey.length > 10
 );
 
-// Fallback placeholder prevents crash during initial render when env vars are not yet configured.
-// Authentication and queries explicitly check `isSupabaseConfigured` before running.
-const resolvedUrl = isSupabaseConfigured ? supabaseUrl! : 'https://placeholder.supabase.co';
-const resolvedKey = isSupabaseConfigured ? supabaseAnonKey! : 'placeholder-anon-key';
-
-export const supabase: SupabaseClient = createClient(resolvedUrl, resolvedKey, {
+export const supabase: SupabaseClient = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
     persistSession: true,
     autoRefreshToken: true,
